@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Clienti e Materiali</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema di Gestione Clienti e Materiali</h1>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('clienti')">Clienti</button>
+            <button class="tab-button" onclick="showTab('materiali')" id="materialiTab" style="display:none;">Materiali</button>
+        </div>
+
+        <!-- Clienti Tab -->
+        <div id="clienti-tab" class="tab-content active">
+            <div class="actions">
+                <button class="btn btn-primary" onclick="showClienteForm()">Nuovo Cliente</button>
+                <input type="text" id="searchClienti" placeholder="Cerca cliente..." onkeyup="searchClienti()">
+            </div>
+
+            <!-- Cliente Form -->
+            <div id="cliente-form" class="form-container" style="display:none;">
+                <h2 id="form-title">Nuovo Cliente</h2>
+                <form id="clienteForm" onsubmit="saveCliente(event)">
+                    <input type="hidden" id="cliente-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome *</label>
+                            <input type="text" id="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cognome</label>
+                            <input type="text" id="cognome">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ragione Sociale</label>
+                        <input type="text" id="ragione_sociale">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Via</label>
+                        <input type="text" id="via">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Città</label>
+                            <input type="text" id="citta">
+                        </div>
+                        <div class="form-group">
+                            <label>CAP</label>
+                            <input type="text" id="cap">
+                        </div>
+                        <div class="form-group">
+                            <label>Provincia</label>
+                            <input type="text" id="provincia" maxlength="2">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Partita IVA</label>
+                            <input type="text" id="partita_iva">
+                        </div>
+                        <div class="form-group">
+                            <label>Codice Fiscale</label>
+                            <input type="text" id="codice_fiscale">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Telefono</label>
+                            <input type="tel" id="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Note</label>
+                        <textarea id="note" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salva</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideClienteForm()">Annulla</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Clienti List -->
+            <div id="clienti-list" class="list-container">
+                <table id="clienti-table">
+                    <thead>
+                        <tr>
+                            <th>Ragione Sociale / Nome</th>
+                            <th>P.IVA / C.F.</th>
+                            <th>Città</th>
+                            <th>Telefono</th>
+                            <th>Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clienti-tbody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Materiali Tab -->
+        <div id="materiali-tab" class="tab-content">
+            <div class="breadcrumb">
+                <button class="btn btn-link" onclick="backToClienti()">← Torna ai Clienti</button>
+                <h2 id="cliente-name"></h2>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="showMaterialeForm()">Nuovo Materiale</button>
+            </div>
+
+            <!-- Materiale Form -->
+            <div id="materiale-form" class="form-container" style="display:none;">
+                <h2 id="materiale-form-title">Nuovo Materiale</h2>
+                <form id="materialeForm" onsubmit="saveMateriale(event)">
+                    <input type="hidden" id="materiale-id">
+                    <input type="hidden" id="materiale-cliente-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome Materiale *</label>
+                            <input type="text" id="nome_materiale" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Codice</label>
+                            <input type="text" id="codice">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantità</label>
+                            <input type="number" step="0.01" id="quantita">
+                        </div>
+                        <div class="form-group">
+                            <label>Unità Misura</label>
+                            <input type="text" id="unita_misura" placeholder="es. kg, pz, m">
+                        </div>
+                        <div class="form-group">
+                            <label>Data Consegna</label>
+                            <input type="date" id="data_consegna">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Note</label>
+                        <textarea id="materiale-note" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salva</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideMaterialeForm()">Annulla</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Materiali List -->
+            <div id="materiali-list" class="list-container">
+                <table id="materiali-table">
+                    <thead>
+                        <tr>
+                            <th>Nome Materiale</th>
+                            <th>Codice</th>
+                            <th>Quantità</th>
+                            <th>Data Consegna</th>
+                            <th>Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materiali-tbody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Caratteristiche Section -->
+            <div id="caratteristiche-section" style="display:none;">
+                <h3 id="materiale-detail-name"></h3>
+                <button class="btn btn-link" onclick="hideCaratteristiche()">← Torna ai Materiali</button>
+
+                <!-- Caratteristiche Meccaniche -->
+                <div class="caratteristiche-container">
+                    <h4>Caratteristiche Meccaniche</h4>
+                    <button class="btn btn-small" onclick="addCaratteristicaMeccanica()">+ Aggiungi</button>
+
+                    <table class="caratteristiche-table">
+                        <thead>
+                            <tr>
+                                <th>Nome Caratteristica</th>
+                                <th>Valore</th>
+                                <th>Unità di Misura</th>
+                                <th>Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="meccaniche-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Caratteristiche Elettriche -->
+                <div class="caratteristiche-container">
+                    <h4>Caratteristiche Elettriche</h4>
+                    <button class="btn btn-small" onclick="addCaratteristicaElettrica()">+ Aggiungi</button>
+
+                    <table class="caratteristiche-table">
+                        <thead>
+                            <tr>
+                                <th>Nome Caratteristica</th>
+                                <th>Valore</th>
+                                <th>Unità di Misura</th>
+                                <th>Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="elettriche-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
